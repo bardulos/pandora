@@ -23,9 +23,10 @@ SOFTWARE.
 --------------------------------------------------------------------------------
 DATASETS DISTRIBUTED WITH THIS REPOSITORY
 
-The MIT License above covers the source code only. The data files listed below
-are derived from third-party academic datasets and are NOT licensed under the
-MIT License: they remain subject to the terms of their owners, summarised here.
+The MIT License above covers the source code only. The data files and the
+trained models listed below are derived from third-party academic datasets and
+are NOT licensed under the MIT License: they remain subject to the terms of
+their owners, summarised here.
 Details and full references: inference/dati/PROVENIENZA.txt.
 
 1. Derived from NF-UNSW-NB15-v3
@@ -70,3 +71,15 @@ Details and full references: inference/dati/PROVENIENZA.txt.
      Hoseininoorbin, Moustafa, Nour and Portmann, Marius (2025).
      NF-CSE-CIC-IDS2018-v3. The University of Queensland. (Dataset)
      doi: 10.48610/ece9b83
+
+3. Models trained on the datasets above
+     inference/modelli/produzione/cse/        NF-CSE-CIC-IDS2018-v3 (section 2)
+     inference/modelli/produzione/cse_e2e/    NF-CSE-CIC-IDS2018-v3 (section 2)
+     inference/modelli/produzione/unsw/       NF-UNSW-NB15-v3 (section 1)
+   The files in these folders - network weights (dae.npz, pa.npz) and parameters
+   fitted on the data (scaler, thresholds, transform metadata, training report) -
+   are derived from the dataset named next to each folder. They remain subject
+   to its terms, including the required citations, and are NOT licensed under
+   the MIT License.
+   The model in inference/modelli/produzione/lan_contaminato/ is trained on the
+   author's own network capture, not on third-party data.
