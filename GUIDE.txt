@@ -1,0 +1,137 @@
+================================================================================
+ Two-stage NIDS — Guide
+================================================================================
+
+This package is the deliverable part of a master's thesis project.
+It detects anomalous network traffic. It analyses the flows exported by
+nProbe (NetFlow v3 format) and flags the suspicious ones, explaining for each
+alert which characteristics triggered it. It runs on an ordinary machine,
+without a graphics card.
+
+ 1. WHAT IS IN THE FOLDER
+--------------------------------------------------------------------------------
+  install.sh     bash installation script: creates the venvs and unpacks the .7z datasets
+  infer.py       the inference program (detects the anomalies)
+  train.py       the model retraining program
+  main.py        interactive menu (./main.py) — simplified interaction
+
+  data/          the CSV datasets (inference/ training/ benchmark/)
+  models/        the trained (and pre-trained) models
+  sniffing/      the nProbe traffic capture script;
+                 it is also the destination of the traffic captured by nProbe
+
+  The three largest datasets (above GitHub's 100 MB per-file limit) are
+  distributed as .7z archives inside data/. To unpack them and check their
+  sha256:
+    bash install.sh dati      (or "all"; without arguments it asks for each step)
+  7-Zip is required (Debian/Ubuntu: sudo apt install p7zip-full). On Windows the
+  archives open with 7-Zip or, on Windows 11, with File Explorer.
+
+
+ 2. THE ALERT MODE
+--------------------------------------------------------------------------------
+  Mode A — minimum FPR (default)
+     Few alerts, almost all true. An alert in mode A means that BOTH internal
+     checks agree: it is a strong signal. It is the rule described in the
+     thesis, with a single operating point calibrated on benign traffic.
+
+
+ 3. BUILDING A LOCAL DATASET
+--------------------------------------------------------------------------------
+For a real deployment the traffic of the deployment LAN must be captured. In
+the lab, traffic was captured for a week by connecting the capture PC to a
+network switch (ZYXEL GS1200-5v3) configured with port mirroring between the
+router and the rest of the LAN, so as to capture all the traffic in transit.
+It is possible to capture only the traffic of the capture PC itself, but the
+detection performance will then be lower.
+
+The files produced must then be merged into a single .csv; use
+  ./main.py -> menu entry 3    (or: bash sniffing/capture.sh)
+
+or directly the two bash scripts in sniffing/
+  ./sniffing/capture.sh
+  ./sniffing/merge.sh
+
+
+ 4. INFERENCE
+--------------------------------------------------------------------------------
+The program can be tried right away with main.py, or with the infer.py and
+train.py scripts and the appropriate flags.
+
+Batch analysis of an already captured file:
+  ./infer.py --batch ./data/inference/filename.csv --mode A
+
+Real-time analysis on the network (requires nProbe to be installed):
+  ./infer.py --live --mode A
+
+Each alert shows: the flow start time (ISO 8601, UTC; if the field is missing,
+the emission time, marked in the line), source and destination IP with the
+destination port, the protocol, the branch of the rule that triggered it
+("consenso", consensus of the two stages, or "solo primo stadio", first stage
+only) and the most anomalous characteristics of the flow, grouped by family
+(port, volumes, TCP flags, ICMP...). Colours appear only on the console:
+alert.log is plain text.
+
+
+ 5. RETRAINING
+--------------------------------------------------------------------------------
+Models pre-trained on lab traffic (CSE and UNSW) are provided.
+Retraining on the deployment traffic is essential.
+Retraining is automatic:
+- nothing has to be labelled
+- there is no need to know which flows are attacks.
+
+The program needs no labels: it decides on its own when to stop, based on
+EntropyStop and the pseudo-anomalies.
+Note: retraining renews the WEIGHTS of the two stages on the local traffic;
+the feature order, the scaler and the log transformations stay those
+calibrated in the lab on the CSE benign traffic (--weights-src), a fixed prior
+of the preprocessing.
+Note 2: the evaluation EntropyStop uses to decide when to stop relies on the
+temporal prefix of the capture (about the first 22%): a phenomenon absent from
+the prefix does not influence the stop — a known limit of the retrain.
+
+  mkdir -p models/experimental/lan_seed42
+  ./train.py --dataset ./data/training/filename.csv --out-dir models/experimental/lan_seed42 --seed 42
+  (the folder must be created first; infer.py looks for models ONLY in models/production/ and
+  models/experimental/, so the out-dir must be there — see the usage command below)
+or, more conveniently:
+  ./main.py -> menu entry 2
+
+- A MACHINE WITH AT LEAST 16 GB OF RAM IS REQUIRED.
+  Retraining REFUSES to start below 16 GB: the computing engine alone takes
+  about 2 GB and every seed needs about 5, so on a smaller machine the job
+  would be killed halfway after hours.
+  No option can bypass this: either more memory is needed, or the retrain is
+  run on another machine and the resulting model is copied into models/. The
+  block applies both to the main.py menu and to running ./train.py directly.
+
+  INFERENCE has no such requirement: it runs in about 50 MB and works well
+  even on modest machines. Only retraining is demanding.
+
+- PARALLEL MULTI-SEED TRAINING.
+  main.py automatically detects the system RAM and sizes the number of
+  parallel seeds the models are trained on. This means that less RAM -> fewer
+  seeds -> lower detection performance, since the probability of finding the
+  optimal seed is lower.
+
+  On the development PC with 64 GiB of RAM, 10 trainings can run at the same
+  time (on about 3 million flows). They were 6 before the memory containment
+  work of 2026-07-20, which brought the cost per seed down from about 14 GB
+  to about 5.
+
+  main.py --n-seeds sets the number of seeds manually (train.py trains a
+  single seed, chosen with --seed). In that case several training waves may be
+  needed, making the run considerably longer.
+
+  On the development PC the total training time is about one hour.
+
+- HOW MUCH DATA IS NEEDED.
+  Below 500,000 flows the program warns that the quality drops; below
+  100,000 it stops (it can be forced with --force, but this is not advised).
+
+  After retraining, use your model:
+    ./infer.py --batch traffic.csv --mode A --model lan_seed42
+
+
+================================================================================

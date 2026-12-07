@@ -27,15 +27,15 @@ The MIT License above covers the source code only. The data files and the
 trained models listed below are derived from third-party academic datasets and
 are NOT licensed under the MIT License: they remain subject to the terms of
 their owners, summarised here.
-Details and full references: inference/dati/PROVENIENZA.txt (and, for the test
-fixture, data/samples/PROVENIENZA.txt).
+Details and full references: data/PROVENANCE.txt (and, for the test fixture,
+data/samples/PROVENANCE.txt).
 
 1. Derived from NF-UNSW-NB15-v3
-     inference/dati/inferenza/unsw_test_raw.csv
-     inference/dati/inferenza/unsw_benigni.csv
-     inference/dati/benchmark/unsw_bench_50k.csv
-     inference/dati/addestramento/unsw_train_raw.csv.7z
-     inference/dati/addestramento/unsw_train_contam1_raw.csv.7z
+     data/inference/unsw_test_raw.csv
+     data/inference/unsw_benign.csv
+     data/benchmark/unsw_bench_50k.csv
+     data/training/unsw_train_raw.csv.7z
+     data/training/unsw_train_contam1_raw.csv.7z
    Source: The University of Queensland, doi: 10.48610/6e0eda1, derived from
    UNSW-NB15 (UNSW Canberra).
    Terms of the authors (verbatim, typos in the original): "The use of the
@@ -50,11 +50,11 @@ fixture, data/samples/PROVENIENZA.txt).
      doi: 10.48610/6e0eda1
      Moustafa, N. and Slay, J. (2015). UNSW-NB15: a comprehensive data set for
      network intrusion detection systems. MilCIS, IEEE.
-   and the reference papers listed in inference/dati/PROVENIENZA.txt.
+   and the reference papers listed in data/PROVENANCE.txt.
 
 2. Derived from NF-CSE-CIC-IDS2018-v3
-     inference/dati/inferenza/cse_test_raw.csv.7z
-     (and inference/dati/inferenza/cse_benigni.csv, obtained from it)
+     data/inference/cse_test_raw.csv.7z
+     (and data/inference/cse_benign.csv, obtained from it)
      data/samples/cse_raw_diverse.csv           (test fixture)
    Source: The University of Queensland, doi: 10.48610/ece9b83, derived from
    CSE-CIC-IDS2018 (Communications Security Establishment and Canadian
@@ -75,13 +75,13 @@ fixture, data/samples/PROVENIENZA.txt).
      doi: 10.48610/ece9b83
 
 3. Models trained on the datasets above
-     inference/modelli/produzione/cse/        NF-CSE-CIC-IDS2018-v3 (section 2)
-     inference/modelli/produzione/cse_e2e/    NF-CSE-CIC-IDS2018-v3 (section 2)
-     inference/modelli/produzione/unsw/       NF-UNSW-NB15-v3 (section 1)
+     models/production/cse/        NF-CSE-CIC-IDS2018-v3 (section 2)
+     models/production/cse_e2e/    NF-CSE-CIC-IDS2018-v3 (section 2)
+     models/production/unsw/       NF-UNSW-NB15-v3 (section 1)
    The files in these folders - network weights (dae.npz, pa.npz) and parameters
    fitted on the data (scaler, thresholds, transform metadata, training report) -
    are derived from the dataset named next to each folder. They remain subject
    to its terms, including the required citations, and are NOT licensed under
    the MIT License.
-   The model in inference/modelli/produzione/lan_contaminato/ is trained on the
+   The model in models/production/lan_contaminated/ is trained on the
    author's own network capture, not on third-party data.

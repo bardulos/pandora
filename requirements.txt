@@ -1,0 +1,4 @@
+# INFERENCE runtime (infer.py) — deployment machine, Python 3.12 (infer_venv).
+# infer.py is numpy-only by design; single process, parallelism inside BLAS.
+
+numpy==2.5.1

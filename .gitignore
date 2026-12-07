@@ -1,4 +1,4 @@
-# --- Python ed editor ---
+# --- Python and editors ---
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -9,40 +9,36 @@ __pycache__/
 .vscode/
 .idea/
 
-# Output grezzo di GNU time dei benchmark: ausiliari e ignorabili (lo dichiara
-# inference/dati/benchmark/BENCH_README.txt); contengono i percorsi della macchina di misura
-/inference/benchmarks/.time_*.txt
+# Raw GNU time output of the benchmarks: auxiliary and ignorable (as stated in
+# data/benchmark/BENCH_README.txt); it contains the paths of the measuring machine
+/benchmarks/.time_*.txt
 
-# --- Log ---
+# --- Logs ---
 *.log
 *.log.*
-# eccezione: i log di addestramento nelle cartelle dei modelli ne documentano
-# la catena label-free e sono parte del modello
-!/inference/modelli/**/train.log
+# exception: the training logs in the model folders document the label-free
+# chain and are part of the model
+!/models/**/train.log
 
-# --- Dati: rigenerabili dalla pipeline, fuori per dimensione ---
-/data/raw/*
-!/data/raw/COME_RECUPERARE.txt
-/data/dae_data_91/*
-!/data/dae_data_91/COME_RIGENERARE.txt
-/data/parquet/*
-!/data/parquet/COME_RIGENERARE.txt
-/runs/*
-!/runs/README.txt
+# --- Working data of the training pipeline (training_pipeline branch), out for size ---
+/data/raw/
+/data/dae_data_91/
+/data/parquet/
+/runs/
 
-# Dataset oltre il limite di 100 MB di GitHub: nel repository ci sono gli archivi .7z accanto
-# alla loro posizione; i CSV scompattati da inference/install.sh (e i .tmp) restano fuori.
-# sha256 di controllo in inference/dati/PROVENIENZA.txt
-/inference/dati/inferenza/cse_test_raw.csv
-/inference/dati/inferenza/cse_benigni.csv
-/inference/dati/addestramento/unsw_train_raw.csv
-/inference/dati/addestramento/unsw_train_contam1_raw.csv
-/inference/dati/**/*.tmp
+# Datasets above GitHub's 100 MB limit: the repository holds the .7z archives next
+# to their location; the CSVs unpacked by install.sh (and the .tmp files) stay out.
+# sha256 checksums in data/PROVENANCE.txt
+/data/inference/cse_test_raw.csv
+/data/inference/cse_benign.csv
+/data/training/unsw_train_raw.csv
+/data/training/unsw_train_contam1_raw.csv
+/data/**/*.tmp
 
-# Cattura di rete privata: non distribuita
-/inference/dati/addestramento/lan_contaminato.csv
-/inference/dati/addestramento/lan_train_raw.csv
-/inference/dati/inferenza/lan_test_raw.csv
-/inference/sniffing/staging/
-/inference/sniffing/csv/
-/inference/flussi_per_file.txt
+# Private network capture: not distributed
+/data/training/lan_*.csv
+/data/inference/lan_*.csv
+/sniffing/staging/
+/sniffing/csv/
+/sniffing/log/
+/*_per_file.txt

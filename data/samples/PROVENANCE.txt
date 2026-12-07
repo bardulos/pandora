@@ -1,0 +1,47 @@
+data/samples/ — test suite fixtures: provenance, terms and citation
+
+The fixtures in this folder are NOT original data of this work: they are small extracts
+(about a thousand flows each) DERIVED from two third-party academic datasets, kept in the
+repository so that the regression suite is self-sufficient on a clone.
+
+  cse_raw_diverse.csv          raw extract, full NetFlow v3 schema           } from
+  cse_encoded_1k.parquet       a thousand flows after encoding               } NF-CSE-CIC-IDS2018-v3
+  cse_post_audit_1k.parquet    a thousand flows after the audit (91-feature set) }
+
+  unsw_encoded_1k.parquet      a thousand flows after encoding               } from
+  unsw_post_audit_1k.parquet   a thousand flows after the audit              } NF-UNSW-NB15-v3
+
+  feature_types*.json          schema metadata (column name -> type), not data rows
+
+  The main branch holds only cse_raw_diverse.csv, used by the tests of the inference package
+  (tests/); the other fixtures live in the training_pipeline branch.
+
+SOURCE, TERMS AND MANDATORY CITATION
+------------------------------------
+The full details — UQ record, verbatim text of the terms, DOIs and required citations, including
+those of the upstream datasets (CSE-CIC-IDS2018 of the Canadian Institute for Cybersecurity and
+UNSW-NB15 of UNSW Canberra) — are in the «UPSTREAM DATASETS» section of data/PROVENANCE.txt.
+
+In short, anyone who uses or redistributes these fixtures must cite:
+
+  Luay, Majed, Layeghy, Siamak, Mohanad, Sarhan, Sayedehfaezeh, Hoseininoorbin, Moustafa, Nour
+  and Portmann, Marius (2025). NF-CSE-CIC-IDS2018-v3. The University of Queensland. (Dataset)
+  doi: 10.48610/ece9b83
+
+  Luay, Majed, Layeghy, Siamak, Mohanad, Sarhan, Sayedehfaezeh, Hoseininoorbin, Moustafa, Nour
+  and Portmann, Marius (2025). NF-UNSW-NB15-v3. The University of Queensland. (Dataset)
+  doi: 10.48610/6e0eda1
+
+  Iman Sharafaldin, Arash Habibi Lashkari and Ali A. Ghorbani, "Toward Generating a New Intrusion
+  Detection Dataset and Intrusion Traffic Characterization", ICISSP, Portugal, January 2018
+  — together with the link to the AWS page of the dataset, which the CIC terms explicitly
+  require: https://registry.opendata.aws/cse-cic-ids2018/
+
+The UQ terms grant academic research use in perpetuity in exchange for the citation; commercial
+use requires the agreement of the authors.
+
+SCOPE OF THE REPOSITORY'S MIT LICENSE
+-------------------------------------
+The LICENSE file in the root is an MIT licence and covers the CODE of this repository. It does NOT
+apply to the files in this folder derived from the datasets above, which remain subject to the
+terms of their respective owners.

@@ -1,0 +1,230 @@
+# data/PROVENANCE.txt — provenance and certification of the datasets
+# Updated: 2026-07-23 (G7 closure). Update history: 2026-07-17 Phase 0 of the
+# lib<->infer re-verification (logs and gates in runs/diff_lib_infer/); 2026-07-22 rewrite
+# after the LAN redo (census of lan_contaminated.csv and SECOND_BYTES semantics); 2026-07-23
+# [NOT DISTRIBUTED] markings on the LAN entries and delivery note.
+#
+# Format per file: origin | sha256 | gate passed | related model/use.
+# The files marked CANONICAL are cited by the numbers of the thesis and must NOT be touched.
+# The generators cited as origin (tools/...) and the preprocessing pipeline (lib/) live in the
+# training_pipeline branch of the repository.
+
+== UPSTREAM DATASETS: SOURCE, TERMS OF USE AND MANDATORY CITATION ==
+
+The data files in this folder are DERIVED from two third-party academic
+datasets. Anyone who uses or redistributes them is bound by the conditions below.
+
+NF-UNSW-NB15-v3   (NetFlow version of UNSW-NB15; source of inference/unsw_test_raw.csv,
+                   inference/unsw_benign.csv and benchmark/unsw_bench_50k.csv)
+  source   : The University of Queensland — doi: 10.48610/6e0eda1
+             https://espace.library.uq.edu.au/view/UQ:6e0eda1
+  pages    : https://staff.itee.uq.edu.au/marius/NIDS_datasets/
+             https://www.cyber.uq.edu.au/project/machine-learning-based-nids-datasets
+  terms    : «Other» licence on the UQ record, «Open» access. Text of the authors, verbatim
+             (the typos are in the original):
+               "The use of the datasets for academic research purpuses is granted in
+                perpetuity after citing the above papers. For commerical purposes it
+                should be agreed by the authours."
+  cite     : Luay, Majed, Layeghy, Siamak, Mohanad, Sarhan, Sayedehfaezeh, Hoseininoorbin,
+             Moustafa, Nour and Portmann, Marius (2025). NF-UNSW-NB15-v3. The University
+             of Queensland. (Dataset) doi: 10.48610/6e0eda1
+  upstream : UNSW-NB15, UNSW Canberra — Moustafa, N. and Slay, J. (2015). UNSW-NB15: a
+             comprehensive data set for network intrusion detection systems. MilCIS, IEEE.
+             https://research.unsw.edu.au/projects/unsw-nb15-dataset
+
+NF-CSE-CIC-IDS2018-v3  (NetFlow version of CSE-CIC-IDS2018; source of the CSE sets in this
+                        folder: inference/cse_test_raw.csv and cse_benign.csv)
+  source   : The University of Queensland — doi: 10.48610/ece9b83
+  terms    : the same as the UQ record above.
+  cite     : Luay, Majed, Layeghy, Siamak, Mohanad, Sarhan, Sayedehfaezeh, Hoseininoorbin,
+             Moustafa, Nour and Portmann, Marius (2025). NF-CSE-CIC-IDS2018-v3. The
+             University of Queensland. (Dataset) doi: 10.48610/ece9b83
+  upstream : CSE-CIC-IDS2018, Communications Security Establishment and Canadian Institute
+             for Cybersecurity. Terms, verbatim:
+               "You may redistribute, republish, and mirror the CSE-CIC-IDS2018 dataset in
+                any form. [...] any use or redistribution of the data must include a
+                citation to the CSE-CIC-IDS2018 dataset and a link to this page in AWS"
+             page   : https://www.unb.ca/cic/datasets/ids-2018.html
+             AWS    : https://registry.opendata.aws/cse-cic-ids2018/
+                      (arn:aws:s3:::cse-cic-ids2018, region ca-central-1)
+             cite   : Iman Sharafaldin, Arash Habibi Lashkari and Ali A. Ghorbani, "Toward
+                      Generating a New Intrusion Detection Dataset and Intrusion Traffic
+                      Characterization", 4th International Conference on Information
+                      Systems Security and Privacy (ICISSP), Portugal, January 2018.
+
+Reference works for the NetFlow format used by both:
+  Luay, M., Layeghy, S., Hosseininoorbin, S., Sarhan, M., Moustafa, N. and Portmann, M.
+    (2025). Temporal Analysis of NetFlow Datasets for Network Intrusion Detection Systems.
+    arXiv:2503.04404
+  Sarhan, M., Layeghy, S., Moustafa, N. and Portmann, M. (2021). NetFlow Datasets for
+    Machine Learning-Based Network Intrusion Detection Systems. BDTA 2020 / WiCON 2020,
+    Springer. doi: 10.1007/978-3-030-72802-1_9
+  Sarhan, M., Layeghy, S. and Portmann, M. (2022). Towards a Standard Feature Set for
+    Network Intrusion Detection System Datasets. Mobile Networks and Applications.
+    doi: 10.1007/s11036-021-01843-0
+
+SCOPE OF THE REPOSITORY'S MIT LICENSE
+  The LICENSE file in the repository root is an MIT licence for the CODE of this
+  repository; at the end it reports the terms of the co-released datasets. The MIT licence does
+  NOT apply to the files derived from the datasets above, which remain subject to the terms of
+  their respective owners: inference/unsw_test_raw.csv, inference/unsw_benign.csv,
+  benchmark/unsw_bench_50k.csv, the archives inference/cse_test_raw.csv.7z,
+  training/unsw_train_raw.csv.7z and training/unsw_train_contam1_raw.csv.7z,
+  and the CSVs obtained from them.
+
+== inference/ (formerly test/) ==
+
+cse_benign.csv / unsw_benign.csv                       [surveyed 2026-07-22]
+  origin  : extracted from the respective canonical test sets by filtering Label=0
+  sha256  : dc42312cbd8b7ce4114616b76611839243da1c91a61d666769b46bb08ab18787  (cse)
+            49771132c3cf57ea076f1645b07be087c5abb3a9d14343ea4d0cd819e2b3a7cf  (unsw)
+  note    : 1,771,741 and 222,290 flows + header, 55 columns both.
+  use     : threshold calibration and FPR measurements on benign traffic only.
+
+unsw_test_raw.csv                                                    [CANONICAL]
+  origin  : tools/make_unsw_test_raw.py (seed 42; lib/preprocessing test split)
+  sha256  : 16ce7c2d4a795b3e037666bcb3c2d18a49412b229deb530b5238b773e4a08ba0
+  gate    : G3 BLOCKING bit-exact vs repo_v5 test.npz (2026-07-12)
+  use     : infer.py --test for unsw and unsw_seed42..49; E2E tables of chapter 4
+  note    : the copy in repo_v4 is NOT this file: similar but different split
+            (279,877/285,366 rows in common, 5,488 v4-only flows absent even by
+            key, different order, 1 row fewer). Gate a, f0_gate_residui.log.
+
+cse_test_raw.csv                                                     [CANONICAL]
+  origin  : tools/make_cse_test_raw.py (seed 42; full CSE test split)
+  sha256  : 7ab7a0430894b9466efa2ac4d84cb7cb31954d2a8f1ed6f3877ccb041047d68a
+  gate    : G3 BLOCKING bit-exact (2026-07-14); base of the WP-10 benchmark
+  use     : --test with the cse model; chapter 4 throughput
+  note    : the copy in repo_v4 (284,998 rows) is a DIFFERENT split (0/2000 of the
+            not-found sample found again even by numeric key): not imported.
+
+lan_test_raw.csv                                       [imported 2026-07-17] [NOT DISTRIBUTED]
+  origin  : repo_v4/inference/data/test/ (CrucialP3Plus archive, real copy)
+  sha256  : 139b088ae76c7c29dd780ec251b96d0de90040e103471b118fa4ed4f1f2f7cb1
+  gate    : source sha256 == destination; certified LAN partition (gate b:
+            train+test == file_benigni.csv EXACTLY as a multiset, 0 missing/extra)
+  use     : LAN domain of the lib<->infer differential (Phase 2); future WP-9
+  note    : 313,115 rows, 53-column header, without Label. 58 rows have
+            a textual twin in lan_train: they are flows DUPLICATED in the original
+            capture (701 rows in duplicate groups in the source, at most 3 copies)
+            split by the partition — indistinguishable by construction, not a leak
+            of the split.
+  parsing : WARNING — only 27.3% of the rows have an arity equal to the 53 columns
+            of the header. The fields SRC_TO_DST_SECOND_BYTES and
+            DST_TO_SRC_SECOND_BYTES are nProbe arrays (bytes per second) exported
+            WITHOUT quotes: every inner comma becomes a separator and shifts the
+            rest of the row to the right (observed arities: 53, 54, 55, 56, 59,
+            63, 64, 73...). Since 2026-07-22 infer.py realigns them
+            deterministically (function _flussi): on the well-formed rows of the same
+            capture SRC_TO_DST_SECOND_BYTES == IN_BYTES (99.90%) and
+            DST_TO_SRC_SECOND_BYTES == OUT_BYTES (99.93%), and on the broken rows the
+            cumulative sum of the two series gives exactly the same totals; the
+            IN_BYTES/OUT_BYTES anchors precede the expansion point and are
+            intact. The rewrite is conditioned on the arity: the academic CSVs
+            (CSE/UNSW, 100% conformant) are not affected.
+  semantics: in the LAN capture these two fields hold the directional TOTAL;
+            in the academic NF-v3 dataset they are instead a rate (about
+            OUT_BYTES/duration) and match IN_BYTES only in 0.01% of cases.
+            The convention is consistent between training and test of the LAN case only
+            (both come from this capture), but it is NOT commensurable with the
+            academic datasets: a known limit, not fixable downstream.
+
+<model>_test_raw.csv
+  note    : infer.py --test looks for data/inference/<model>_test_raw.csv and works for the
+            cse and unsw models, whose files are present; for the other models use
+            an explicit --batch <csv>.
+
+== training/ (formerly train/) ==  (imported 2026-07-17 from repo_v4; working data, not deliverables)
+
+unsw_train_raw.csv
+  origin  : repo_v4/inference/data/train/ (real copy from the archive)
+  sha256  : fbf16e272046f7c2b0fee753d66e5c9b34dd345f5ca5a888f3e5d76c04a6308f
+  gate    : CERTIFIED raw source of runs/unsw_local/data/train_X.npy
+            (1,778,334 rows, Label=0 on all; re-encoding with infer.csv_to_features:
+            88/91 columns bit-exact over 161,828,394 elements; the only divergences are
+            l7_7/l7_10/l7_other on 14,973 rows = known L7 skew, 100% explained)
+  use     : trained (via train_X.npy) weights/unsw and unsw_seed42..49
+
+lan_train_raw.csv                                      [NOT DISTRIBUTED]
+  origin  : repo_v4/inference/data/train/ (real copy from the archive)
+  sha256  : a45a4f3800802c7cfca4516fb13aca76b11e6be37945ef556c5f3c459fabbc30
+  gate    : certified partition (gate b, see lan_test_raw.csv above)
+  use     : LAN benign flows for the future WP-9 retrain; LAN domain of the differential
+  note    : 2,812,222 rows (90.0% of file_benigni.csv); non-sequential split.
+            Same malformation of the per-second series described for
+            lan_test_raw.csv: 53-column header, variable arity.
+
+lan_contaminated.csv                                   [surveyed 2026-07-22] [NOT DISTRIBUTED]
+  origin  : derived locally from the author's LAN capture (2026-07-18),
+            NOT imported from repo_v4. Personal data, not distributed.
+  sha256  : 08bc355f105d266dcfad7f19acc89bdc549c9e9479783257ca21edfab605d612
+  note    : 2,966,479 flows + header, 53 columns, 639,474,540 bytes.
+            NATURAL contamination: no pre-segmentation of the suspicious
+            addresses. No-leak derivation: every row present in the test set excluded.
+  gate    : no-leak derivation documented and verified (2026-07-18).
+            The same malformation of the per-second series applies (see lan_test_raw.csv):
+            the preprocessing rebuilds it since 2026-07-22.
+  use     : TRAINED models/production/lan_contaminated, the model of the real-network
+            case study (chapter 4, tab:deploy_lan). The model was
+            RETRAINED on 2026-07-22 on the capture re-preprocessed with the corrected
+            parser; the previous one is in ~/backup_refactoring/lan_pre_redo_20260722_1650/.
+
+unsw_train_contam1_raw.csv                             [surveyed 2026-07-22]
+  origin  : repo_v4/inference/data/train/ (real copy from the archive, imported 2026-07-18)
+  sha256  : debe648f35c824aaad8d9fb7c1eb613c0ce7d24d84124905fee016ccfa86c15f
+  note    : 1,796,297 flows + header, 55 columns. Contaminated variant of
+            unsw_train_raw for the label-free retrain on UNSW (1% contamination).
+  use     : label-free UNSW retrain (unsw_seed42..49).
+            WARNING: 3.27% of the rows of the LAN domain have a fractional L7_PROTO
+            (L7 skew more marked than in the academic domains).
+
+== benchmark/ ==  (rewritten 2026-07-22 on the real state of the disk)
+
+  ERRATUM 2026-07-22 (re-verification, objection no. 201). The previous version certified with
+  three sha256 the files unsw_bench_1k.csv / unsw_bench_10k.csv / unsw_bench_100k.csv, which
+  do NOT EXIST in this directory and were never imported: the section described
+  an intention, not the content. The real benchmark uses unsw_bench_50k.csv, which was not
+  surveyed. Corrected entry below, with sha256 and counts verified on disk.
+
+unsw_bench_50k.csv                                     [verified 2026-07-22]
+  origin  : repo_v4/inference/data/bench/ (real copy from the archive, imported 2026-07-18)
+  sha256  : 3324c00f902801ea2acbec70cbb5016ac635c6ab5a5f697192609ad1dab3f396
+  note    : 50,000 flows + header, 55 columns. 12,164,949 bytes.
+  use     : the ONLY base CSV of the throughput benchmark. bench_run.sh selects it
+            by size (`ls -S ... | head -1`), so any larger CSV placed
+            in this directory would silently replace it: it is the only benchmark
+            file present and it is best that it stays so.
+  gate    : no non-overlap gate with the test set has been re-run on
+            this file (the one certified in the past concerned the three 1k/10k/100k,
+            which do not exist). To be redone if the data were to end up in a published
+            result; today it feeds only throughput measurements, not detection ones.
+
+DELIVERY NOTE (2026-07-23): the entries marked [NOT DISTRIBUTED] are listed here for
+provenance but are NOT part of the delivered bundle (the author's private capture).
+
+== Datasets above 100 MB (updated 2026-09-23) ==
+
+The four CSE/UNSW datasets above 100 MB are in the repository as .7z (LZMA2) archives next
+to their location; cse_benign.csv has no archive because it is derived from cse_test_raw.csv.
+They are unpacked, with the sha256 check below, with
+
+  bash install.sh dati
+
+Alternatively they are regenerated from the sources with
+
+  bash data/regenerate_large_datasets.sh [cse_test|cse_benigni|unsw_train|unsw_contam|tutto]
+
+which checks every file against the sha256 of this document (blocking failure):
+  inference/cse_test_raw.csv            tools/make_cse_test_raw.py on the CSE preprocessing artefacts
+                                        sha256 7ab7a0430894b9466efa2ac4d84cb7cb31954d2a8f1ed6f3877ccb041047d68a
+  inference/cse_benign.csv              Label=0 rows of cse_test_raw.csv (column 54), header kept
+                                        sha256 dc42312cbd8b7ce4114616b76611839243da1c91a61d666769b46bb08ab18787
+  training/unsw_train_raw.csv           NO generator among the tools: archive, training portion
+                                        (Label=0, 1,778,334 rows) of the raw NF-UNSW-NB15-v3 CSV in the
+                                        55-column nProbe format, according to the split of the preprocessing pipeline
+                                        sha256 fbf16e272046f7c2b0fee753d66e5c9b34dd345f5ca5a888f3e5d76c04a6308f
+  training/unsw_train_contam1_raw.csv   tools/make_unsw_contaminated.py (rng(0)) from unsw_train_raw.csv,
+                                        data/raw/NF-UNSW-NB15-v3.csv and inference/unsw_test_raw.csv
+                                        sha256 debe648f35c824aaad8d9fb7c1eb613c0ce7d24d84124905fee016ccfa86c15f
+The three files of the private LAN capture (training/lan_train_raw.csv, training/lan_contaminated.csv,
+inference/lan_test_raw.csv) stay [NOT DISTRIBUTED] and cannot be regenerated.
