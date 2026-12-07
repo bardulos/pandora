@@ -4,6 +4,8 @@
 # Uso dalla radice del repository:
 #   bash inference/dati/rigenera_dataset_grandi.sh [cse_test|cse_benigni|unsw_train|unsw_contam|tutto]
 # Prerequisiti: pandas/pyarrow (o PY=/percorso/python); cse_test richiede gli artefatti CSE.
+# Branch: cse_test e unsw_contam usano tools/, runs/preprocessing/ e data/raw/, che stanno nel
+# branch training_pipeline; nel main girano solo cse_benigni e unsw_train.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 DATI="$ROOT/inference/dati"

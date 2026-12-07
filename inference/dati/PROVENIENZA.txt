@@ -6,6 +6,8 @@
 #
 # Formato per file: origine | sha256 | gate superato | modello/uso collegato.
 # I file marcati CANONICO sono citati dai numeri della tesi e NON si toccano.
+# I generatori citati come origine (tools/...) e la pipeline di preprocessing (lib/) stanno nel
+# branch training_pipeline del repository.
 
 == DATASET A MONTE: FONTE, TERMINI D'USO E CITAZIONE OBBLIGATORIA ==
 

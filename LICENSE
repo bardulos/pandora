@@ -26,7 +26,8 @@ DATASETS DISTRIBUTED WITH THIS REPOSITORY
 The MIT License above covers the source code only. The data files listed below
 are derived from third-party academic datasets and are NOT licensed under the
 MIT License: they remain subject to the terms of their owners, summarised here.
-Details and full references: inference/dati/PROVENIENZA.txt.
+Details and full references: inference/dati/PROVENIENZA.txt (and, for the test
+fixture, data/samples/PROVENIENZA.txt).
 
 1. Derived from NF-UNSW-NB15-v3
      inference/dati/inferenza/unsw_test_raw.csv
@@ -53,6 +54,7 @@ Details and full references: inference/dati/PROVENIENZA.txt.
 2. Derived from NF-CSE-CIC-IDS2018-v3
      inference/dati/inferenza/cse_test_raw.csv.7z
      (and inference/dati/inferenza/cse_benigni.csv, obtained from it)
+     data/samples/cse_raw_diverse.csv           (test fixture)
    Source: The University of Queensland, doi: 10.48610/ece9b83, derived from
    CSE-CIC-IDS2018 (Communications Security Establishment and Canadian
    Institute for Cybersecurity).
