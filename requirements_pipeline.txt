@@ -1,0 +1,23 @@
+# Dipendenze della pipeline di addestramento e della suite di test (branch training_pipeline),
+# Python 3.12. Il runtime di inferenza ha i suoi requisiti in inference/requirements.txt e
+# inference/requirements_train.txt.
+#
+# Le versioni fissate sono quelle di inference/requirements_train.txt; Ray è fissato alla serie 2.55,
+# su cui lib/search/engine.py gestisce i trial PRUNED. Le altre versioni della macchina di
+# laboratorio non sono registrate e restano libere.
+
+numpy==2.4.4
+tensorflow==2.21.0
+scikit-learn==1.8.0
+matplotlib==3.10.8
+seaborn==0.13.2
+ray[tune]==2.55.*
+optuna
+pandas
+pyarrow
+scipy
+pyyaml
+
+# suite di test
+pytest
+hypothesis

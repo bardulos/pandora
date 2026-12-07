@@ -1,0 +1,44 @@
+data/samples/ — fixture della suite di test: provenienza, termini e citazione
+
+Le fixture di questa cartella NON sono dati originali di questo lavoro: sono piccoli estratti
+(circa mille flussi ciascuno) DERIVATI da due dataset accademici di terzi, tenuti nel repository
+perché la suite di regressione sia autosufficiente su un clone.
+
+  cse_raw_diverse.csv          estratto grezzo, schema NetFlow v3 completo   } da
+  cse_encoded_1k.parquet       mille flussi post-encode                      } NF-CSE-CIC-IDS2018-v3
+  cse_post_audit_1k.parquet    mille flussi post-audit (set 91 feature)      }
+
+  unsw_encoded_1k.parquet      mille flussi post-encode                      } da
+  unsw_post_audit_1k.parquet   mille flussi post-audit                       } NF-UNSW-NB15-v3
+
+  feature_types*.json          metadati di schema (nome colonna -> tipo), non righe di dati
+
+FONTE, TERMINI E CITAZIONE OBBLIGATORIA
+---------------------------------------
+Il dettaglio completo — record UQ, testo dei termini verbatim, DOI e citazioni richieste, incluse
+quelle dei dataset a monte (CSE-CIC-IDS2018 del Canadian Institute for Cybersecurity e UNSW-NB15
+di UNSW Canberra) — è nella sezione «DATASET A MONTE» di inference/dati/PROVENIENZA.txt.
+
+In breve, chi usa o ridistribuisce queste fixture deve citare:
+
+  Luay, Majed, Layeghy, Siamak, Mohanad, Sarhan, Sayedehfaezeh, Hoseininoorbin, Moustafa, Nour
+  and Portmann, Marius (2025). NF-CSE-CIC-IDS2018-v3. The University of Queensland. (Dataset)
+  doi: 10.48610/ece9b83
+
+  Luay, Majed, Layeghy, Siamak, Mohanad, Sarhan, Sayedehfaezeh, Hoseininoorbin, Moustafa, Nour
+  and Portmann, Marius (2025). NF-UNSW-NB15-v3. The University of Queensland. (Dataset)
+  doi: 10.48610/6e0eda1
+
+  Iman Sharafaldin, Arash Habibi Lashkari e Ali A. Ghorbani, "Toward Generating a New Intrusion
+  Detection Dataset and Intrusion Traffic Characterization", ICISSP, Portogallo, gennaio 2018
+  — insieme al link alla pagina AWS del dataset, che i termini del CIC richiedono
+  esplicitamente: https://registry.opendata.aws/cse-cic-ids2018/
+
+I termini UQ concedono l'uso per ricerca accademica in perpetuo a fronte della citazione; per usi
+commerciali serve l'accordo degli autori.
+
+AMBITO DELLA LICENZA MIT DEL REPOSITORY
+---------------------------------------
+Il file LICENSE in radice è una licenza MIT e copre il CODICE di questo repository. NON si applica
+ai file di questa cartella derivati dai dataset di cui sopra, che restano soggetti ai termini dei
+rispettivi titolari.

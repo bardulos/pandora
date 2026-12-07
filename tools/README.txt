@@ -1,7 +1,9 @@
 tools/ — driver e orchestratori: criterio del perimetro pubblicato
 
 Questa cartella, nel repository di lavoro, contiene 183 file fra driver di pipeline, one-shot di
-processo, diagnostiche di cluster e strumenti superati. Nel repository pubblicato ne compaiono 33.
+processo, diagnostiche di cluster e strumenti superati. Nel repository pubblicato ne compaiono 33,
+più otto aggiunti nel branch training_pipeline perché la suite di test li esercita (sezione
+«AGGIUNTI CON LA SUITE DI TEST»).
 
 CRITERIO
 --------
@@ -46,7 +48,7 @@ I TRENTATRÉ FILE
   dae_entropy_contam.py            ONE-SHOT          criterio d'arresto EntropyStop su training
                                                      contaminato: train, analyze (griglia k x
                                                      R_down, best_config), verify; grid e plot
-                                                     richiedono lib/plotting, non pubblicato
+                                                     richiedono lib/plotting
   sync_weights_from_vps.sh         DRIVER-PIPELINE   trasporto dei pesi dal cluster effimero
   dae_output_cache.py              DRIVER-PIPELINE   cache φ, runs/dae/output_569/
                                                      -> fuori (runs/), derivati incorporati in pa.npz
@@ -89,14 +91,38 @@ I TRENTATRÉ FILE
   make_lan_contaminato.py          ONE-SHOT          lan_contaminato.csv (610 MB)
                                                      -> cattura di rete privata, NON DISTRIBUITO
 
+AGGIUNTI CON LA SUITE DI TEST
+-----------------------------
+Nel branch training_pipeline entrano altri otto file, solo perché la suite di regressione li
+importa e li esercita; il criterio sopra li lascerebbe fuori.
+
+  dae_eval_clean.py                ONE-SHOT          checkpoint per epoca di EntropyStop valutati
+                                                     sul test pulito (tests/test_dae_eval_clean.py)
+  pa_bce_stopper.py                ONE-SHOT          diagnostico: la BCE benigni-vs-pseudo come
+                                                     criterio d'arresto del classificatore
+                                                     (tests/test_pa_bce_stopper.py)
+  pa_es_analysis.py                ONE-SHOT          trasferimento del criterio d'arresto label-free
+                                                     al #589; dipendenza di pa_bce_stopper.py
+  pa_nlayers_ablation.py           ONE-SHOT          ablazione del numero di layer sui finalisti
+                                                     (tests/test_pa_nlayers_ablation.py)
+  sup_search_report.py             DRIVER-PIPELINE   reporting della ricerca del tetto supervisionato
+                                                     (tests/test_s2_report.py)
+  read_cluster_status.py           DIAGNOSTICA-CLUSTER  stato dei job EntropyStop sui nodi via ssh,
+  read_cluster_status2.py          DIAGNOSTICA-CLUSTER  in sola lettura; il secondo importa il primo
+                                                     (tests/test_read_cluster_status2.py)
+  diff_lib_infer/pipeline_shared.py  ONE-SHOT        modulo condiviso del differential lib <-> infer
+                                                     (inference/tests/test_diff_lib_infer.py)
+
 Nota su loao_ray.py e loao_run.py: il primo ha scritto i pesi del #569 ed è quindi la sorgente
 di models/*/dae.npz; il secondo lo supera per il solo calcolo LOAO forward-only, non per la
-produzione dei pesi. Entrambi importano lib/plotting, non pubblicato, per le figure: l'import
-sta in un blocco protetto e senza figure il calcolo procede.
+produzione dei pesi. Entrambi importano lib/plotting per le figure: l'import sta in un blocco
+protetto e senza figure il calcolo procede.
 
-lib/plotting non è pubblicato. Oltre ai due sopra lo usano i sottocomandi grid e plot di
-dae_entropy_contam.py (l'import è dentro il sottocomando: train, analyze e verify non lo
-toccano) e il ramo figure di dae_output_cache.py (protetto). Nessun calcolo dipende da esso.
+lib/plotting è incluso nel branch training_pipeline (nel main non c'è). Oltre ai due sopra lo
+usano dae_eval_clean.py, i sottocomandi grid e plot di dae_entropy_contam.py (l'import è dentro
+il sottocomando: train, analyze e verify non lo toccano) e il ramo figure di dae_output_cache.py
+(protetto). Nessun calcolo dipende da esso: la cartella si può cancellare e la pipeline di
+calcolo continua a girare.
 
 Controllo incrociato non eseguito: pa_wp4v2_repass.py confronta la configurazione del #589, letta
 da hardening_candidates.json, con il database Optuna della ricerca del classificatore, usando un
@@ -144,7 +170,7 @@ modificati.
   pa_wp4v2_run.sh, il lanciatore di cluster della fase 2 non incluso (descritto sotto).
 
   tools/dae_entropy_contam.py: gli aiuti dei sottocomandi plot e grid descrivono figure che
-  richiedono lib/plotting, non pubblicato (v. sopra).
+  richiedono lib/plotting (v. sopra).
 
 SEGNAPOSTO NELLE CONFIGURAZIONI
 -------------------------------

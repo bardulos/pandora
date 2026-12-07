@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "descrizione": "Oracolo di riproduzione — Pilastro 1 (preprocessing). Voci spine-gate verificate contro gli artefatti del re-run preprocessing in-repo (runs/preprocessing/{transform_cse,verify_cse}). Unica versione: nessun suffisso, nessun riferimento a versioni precedenti.",
+    "feature_space": "34 continue [0:34] + 57 binarie [34:91] = 91 (ICMP a 7 bucket one-hot gated)",
+    "nota_gate": "I gate del preprocessing (tests/test_gates_preprocessing.py) leggono gli artefatti del re-run; se assenti fanno skip condizionale (diventano asserenti dopo il primo re-run del preprocessing)."
+  },
+  "INL-n_features": {
+    "valore": {
+      "total": 91,
+      "continuous": 34,
+      "binary": 57
+    },
+    "tolleranza": "esatto",
+    "stato": "spine-gate",
+    "gated": true,
+    "path_artefatto": "runs/preprocessing/transform_cse/feature_order.json (chiavi order/continuous/binary)",
+    "modulo_produttore": "lib/preprocessing/transform.py:run_transform_stage"
+  },
+  "INL-rows_train_val_test": {
+    "valore": {
+      "n_train": 13845915,
+      "n_val": 2821853,
+      "n_test": 2818847
+    },
+    "tolleranza": "esatto",
+    "stato": "spine-gate",
+    "gated": true,
+    "path_artefatto": "runs/preprocessing/transform_cse/transform_meta.json (chiavi n_train/n_val/n_test)",
+    "modulo_produttore": "lib/preprocessing/transform.py:run_transform_stage"
+  },
+  "INL-n_train_benign": {
+    "valore": {
+      "n_train_benign": 13845915,
+      "n_train_malicious": 0
+    },
+    "tolleranza": "esatto",
+    "stato": "spine-gate",
+    "gated": true,
+    "path_artefatto": "runs/preprocessing/transform_cse/transform_meta.json (chiavi n_train_benign/n_train_malicious)",
+    "modulo_produttore": "lib/preprocessing/transform.py (split semi-supervisionato cluster-aware: train 100% benigno)"
+  },
+  "C1-F1": {
+    "valore": {
+      "matrice_spearman": "non salvata come scalare; ricalcolata in volo dai parquet al plot",
+      "n_cont_pre": 39,
+      "n_cont_post": 34
+    },
+    "tolleranza": "1e-6",
+    "stato": "spine-gate",
+    "gated": true,
+    "path_artefatto": "runs/preprocessing/verify_cse/verify_stats.json (spearman.n_cont_pre/n_cont_post, redundant_pairs_post)",
+    "modulo_produttore": "lib/preprocessing/verify.py:run_verify_stage"
+  },
+  "C1-F2": {
+    "valore": {
+      "duplicati_pct": {
+        "+SRC_PORT": null
+      },
+      "dup_pct_post_audit": 20.397349667964395,
+      "srcport_dup_pct_benign": 15.203773939423279,
+      "nota": "Figura a 2 barre: senza SRC_PORT 20.40% dei benigni duplicati -> +SRC_PORT 15.20% (la feature distingue flussi altrimenti collassati). La voce +SRC_PORT della tabella storica resta null (stato dati non rigenerabile); il numero reale e' srcport_dup_pct_benign, ri-derivato dallo spine."
+    },
+    "tolleranza": "esatto (conteggi)",
+    "stato": "spine-gate",
+    "gated": true,
+    "path_artefatto": "runs/preprocessing/verify_cse/verify_stats.json (dup_pct_post_audit, srcport_dup_pct_benign)",
+    "modulo_produttore": "lib/preprocessing/verify.py:run_verify_stage"
+  }
+}
